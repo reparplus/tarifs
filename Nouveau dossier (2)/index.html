@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurateur de réparations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div class="brand">
+        <div class="dot"></div>
+        <span>Tarifs réparation</span>
+        <span class="openbadge" id="openBadge" aria-live="polite"></span>
+        <div class="today-hours" id="todayHours"></div>
+      </div>
+      <h1>Estimez votre réparation</h1>
+      <p class="sub">Sélectionnez votre appareil, marque, modèle et réparation. Prix affiché instantanément.</p>
+
+      <div class="progress" aria-label="Progression">
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-steps" id="progressSteps"></div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div id="summary" class="summary"></div>
+      <div class="viewport">
+        <div id="slider" class="slider"></div>
+      </div>
+
+      <div class="nav">
+        <button class="navbtn" id="backBtn" type="button" aria-label="Retour">← Retour</button>
+        <button class="navbtn navbtn-ghost" id="restartBtn" type="button">Recommencer</button>
+      </div>
+
+      <div id="result" class="result" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      <span>Astuce : remplacez les logos dans <code>assets/logos/</code> (mêmes noms de fichiers).</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+
+  <!-- Promo Modal -->
+  <div class="promo-modal" id="promoModal" aria-hidden="true">
+    <div class="promo-backdrop" id="promoBackdrop"></div>
+    <div class="promo-card" role="dialog" aria-modal="true">
+      <button class="promo-close" id="promoClose" aria-label="Fermer">×</button>
+      <h2 id="promoTitle">🎉 Promotion en cours</h2>
+      <p id="promoText">-10% sur le remplacement d’écran cette semaine</p>
+      <a class="btn btn-primary" id="promoCta" href="#">En profiter</a>
+    </div>
+  </div>
+
+</body>
+</html>
